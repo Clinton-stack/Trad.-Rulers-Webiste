@@ -1,0 +1,2 @@
+import { LegacyLayout } from "../../components/LegacyLayout";
+export default function Contact(){return <LegacyLayout active="CONTACT"><section className="legacy-page"><h2>Contacts</h2><div className="contact-grid"><article><span className="contact-icon">⌖</span><h5>Bureau: Lamido&apos;s Palace, Akko, Gombe, Gombe State.</h5></article><article><span className="contact-icon">☎</span><h5>Enquiries: 08023668312</h5></article><article><span className="contact-icon">✉</span><h5>mekarans@yahoo.com</h5></article></div></section></LegacyLayout>}

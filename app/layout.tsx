@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import "./legacy-pages.css";
+import "./modern.css";
+
+export const metadata: Metadata = {
+  title: "National Development Mega-Summit of Traditional Rulers",
+  description: "The national forum for traditional rulers, community leadership and development in Nigeria.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
+}
