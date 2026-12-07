@@ -1,17 +1,10 @@
-import { LegacyLayout } from "../../components/LegacyLayout";
-const gallery = [
-  ["/images/summit-archive/yaradua-centre-rulers.JPG", "Yar’Adua Centre, Abuja"],
-  ["/images/summit-archive/summit-gathering.JPG", "Delegates in session"],
-  ["/images/summit-archive/summit-speakers.JPG", "Summit speakers"],
-  ["/images/trad_pics/1.JPG", "Traditional rulers"],
-  ["/images/trad_pics/2.JPG", "National conversation"],
-  ["/images/trad_pics/3.JPG", "The summit floor"],
-  ["/images/trad_pics/4.jpg", "Community leadership"],
-  ["/images/trad_pics/5.JPG", "A shared platform"],
-  ["/images/trad_pics/6.JPG", "Summit archive"],
-  ["/images/trad_pics/7.JPG", "Voices and ideas"],
-  ["/images/trad_pics/8.JPG", "Delegates"],
-  ["/images/trad_pics/9.JPG", "A national forum"],
-];
+import { ModernLayout } from "../../components/ModernLayout";
 
-export default function Summit(){return <LegacyLayout active="SUMMIT"><section className="legacy-page"><div className="page-intro"><p className="eyebrow">13 editions · 2008—2026</p><h2>SUMMIT PICTORIAL</h2><p>The Summit brings together traditional rulers, public institutions, experts and community leaders for lectures, dialogue and practical recommendations. Every edition closes with a communique.</p></div><div className="gallery">{gallery.map(([src, caption])=><figure key={src}><img src={src} alt={caption}/><figcaption>{caption}</figcaption></figure>)}</div><div className="page-intro"><h2>SUMMIT MAGAZINE AND COMPENDIUM</h2><p>Explore the publications that preserve the Summit’s conversations, contributions and outcomes.</p></div><div className="publication-grid"><article className="publication-card"><img src="/images/magazine.jpg" alt="Monarchs Magazine cover"/><div><h3>Monarchs Magazine</h3><p>The Summit’s publication for ideas and perspectives on traditional rulership and grassroots administration.</p><a href="/images/magazine.jpg" target="_blank" rel="noreferrer">View publication ↗</a></div></article><article className="publication-card"><img src="/images/compendium.jpg" alt="Summit compendium cover"/><div><h3>Summit Compendium</h3><p>A record of the Summit’s milestones, voices and national development conversations.</p><a href="/images/compendium.jpg" target="_blank" rel="noreferrer">View compendium ↗</a></div></article></div><h4>For copies and enquiries: 08023668312 · mekarans@yahoo.com</h4></section></LegacyLayout>}
+const gallery = [["/images/summit-archive/yaradua-centre-rulers.JPG", "Yar’Adua Centre, Abuja"], ["/images/summit-archive/summit-gathering.JPG", "Delegates in session"], ["/images/summit-archive/summit-speakers.JPG", "Summit speakers"], ["/images/summit-archive/11th-summit-flyer.jpg", "11th edition archive"]];
+
+export default function Summit() { return <ModernLayout active="Programme">
+  <section className="modern-page-hero"><div><p className="kicker">01 / THE PROGRAMME</p><h1>A gathering<br /><i>with purpose.</i></h1><p>Every Summit creates a room for lectures, exchange and a communique that carries the shared recommendations of its participants.</p></div><div className="modern-page-hero-art"><img src="/images/summit-archive/summit-gathering.JPG" alt="Traditional rulers gathered at the Summit" /><span>13TH EDITION · 30 NOVEMBER 2026</span></div></section>
+  <section className="modern-content-section"><div className="section-lead"><p className="kicker">THE FORMAT</p><h2>One room.<br /><i>Many voices.</i></h2></div><div className="content-copy"><p>The National Development Mega-Summit of Traditional Rulers convenes custodians of culture, community leaders, experts and public institutions around issues that matter to Nigeria.</p><div className="programme-cards"><article><b>01</b><h3>Lectures</h3><p>Ideas and perspectives from invited speakers on national development and grassroots leadership.</p></article><article><b>02</b><h3>Conversation</h3><p>Traditional rulers and partners exchange experience across states, communities and institutions.</p></article><article><b>03</b><h3>Communique</h3><p>A record of recommendations and shared commitments issued at the close of each edition.</p></article></div></div></section>
+  <section className="modern-archive modern-inner-archive"><p className="kicker">THE ARCHIVE</p><div className="modern-heading"><h2>Thirteen<br /><i>gatherings.</i></h2><p>Some years were paused by funding realities. The national conversation continued through every edition.</p></div><div className="archive-gallery">{gallery.map(([src, caption]) => <figure key={src}><img src={src} alt={caption} /><figcaption>{caption}</figcaption></figure>)}</div><a className="light-link" href="/">Return to the journey ↗</a></section>
+  <section className="modern-publications"><div><p className="kicker">THE RECORD</p><h2>Ideas worth<br /><i>keeping.</i></h2></div><div className="publication-cards"><article><img src="/images/magazine.jpg" alt="Monarchs Magazine" /><div><h3>Monarchs Magazine</h3><p>The Summit’s publication for perspectives on traditional rulership and grassroots administration.</p></div></article><article><img src="/images/compendium.jpg" alt="Summit Compendium" /><div><h3>Summit Compendium</h3><p>A record of milestones, voices and national development conversations.</p></div></article></div></section>
+</ModernLayout>; }
