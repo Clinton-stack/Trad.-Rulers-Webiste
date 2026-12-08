@@ -4,6 +4,7 @@ import type {ReactNode} from 'react';
 import {info,images} from './convoke-data';
 const raw='https://raw.githubusercontent.com/Clinton-stack/Trad.-Rulers-Webiste/main/public/images/';
 export function Photo({file,alt='',className='',priority=false}:{file:string;alt?:string;className?:string;priority?:boolean}){const [source,setSource]=useState(0);return <img className={className} src={source===0?'/images/'+file:source===1?raw+file:'/images/fallback.svg'} alt={alt} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'} onError={()=>setSource(v=>Math.min(v+1,2))}/>}
+export function HeroSlideshow({files,alt='',className=''}:{files:string[];alt?:string;className?:string}){const [index,setIndex]=useState(0);useEffect(()=>{if(files.length<2)return;const timer=window.setInterval(()=>setIndex(value=>(value+1)%files.length),5000);return()=>window.clearInterval(timer)},[files.length]);return <Photo key={files[index]} file={files[index]} alt={alt} className={className} priority={index===0}/>}
 export function Arrow(){return <span aria-hidden="true" className="arrow">↗</span>}
 export function Label({children}:{children:ReactNode}){return <div className="label"><span/> {children}</div>}
 export function Brand(){return <a className="brand" href="/" aria-label="NDMSTR home"><Photo file={images.logo}/><strong>NDMSTR<span>.</span></strong></a>}
