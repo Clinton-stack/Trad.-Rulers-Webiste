@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./legacy-pages.css";
 import "./modern.css";
 import "./alternative.css";
 
