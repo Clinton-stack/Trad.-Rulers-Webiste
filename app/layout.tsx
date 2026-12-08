@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./modern.css";
 import "./alternative.css";
+import "./convoke-overrides.css";
 
 export const metadata: Metadata = {
   title: "National Development Mega-Summit of Traditional Rulers",
