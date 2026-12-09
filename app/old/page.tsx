@@ -22,7 +22,7 @@ export default function OldHome() {
       </a>
     </header>
     <nav className="old-nav">
-      <a className="active" href="/old">HOME</a><a href="/acclamation">ACCLAMATION</a><a href="/summit">SUMMIT</a><a href="/aboutus">ABOUT US</a><a href="/contact">CONTACT</a>
+      <a className="active" href="/old">HOME</a><a href="/old/acclamation">ACCLAMATION</a><a href="/old/summit">SUMMIT</a><a href="/old/aboutus">ABOUT US</a><a href="/old/contact">CONTACT</a>
     </nav>
     <section className="old-hero" aria-label="Summit photo slideshow">
       <img src={current[0]} alt={current[1]} />
