@@ -9,9 +9,14 @@ const windowMs=10*60*1000;
 const maxRequests=5;
 
 export async function POST(request:Request){
-  const payload=await request.json();
+  if(request.headers.get('content-type')?.split(';')[0].trim()!=='application/json')return NextResponse.json({error:'JSON requests only'},{status:415});
+  const body=await request.text();
+  if(body.length>20000)return NextResponse.json({error:'Request is too large'},{status:413});
+  let payload:Record<string,string>;
+  try{payload=JSON.parse(body)}catch{return NextResponse.json({error:'Invalid JSON payload'},{status:400});}
   if(!payload?.name||!payload?.email||!payload?.message)return NextResponse.json({error:'Missing required fields'},{status:400});
   if(payload.website)return NextResponse.json({ok:true});
+  if(!/^\S+@\S+\.\S+$/.test(payload.email)||payload.name.length>160||payload.message.length>5000)return NextResponse.json({error:'Invalid form values'},{status:400});
   const ip=(request.headers.get('x-forwarded-for')||request.headers.get('x-real-ip')||'unknown').split(',')[0].trim();
   const now=Date.now();
   const requests=(recentRequests.get(ip)||[]).filter(timestamp=>now-timestamp<windowMs);
