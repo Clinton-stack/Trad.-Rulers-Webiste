@@ -8,6 +8,7 @@ type Edition = { year:string; title:string; venue:string; description:string; ph
 const editions:Edition[] = [
   { year:'2008', title:'Inaugural gathering', venue:'Yar’Adua Centre · Abuja', description:'The inaugural gathering opened the Mega-Summit as a nation-unifying platform for traditional rulers.', photos:['13.jpg','summit-archive/yaradua-centre-rulers.JPG','summit-archive/summit-speakers.JPG'], communique:'/communique/1st%20communique.pdf' },
   { year:'2018', title:'10th edition with Vice President Osinbajo', venue:'Abuja · Merit House', description:'The tenth edition brought traditional rulers and national stakeholders together for another major exchange of ideas and experience.', photos:['summit-archive/11th-summit-flyer.jpg','hero-rulers-3.JPG','hero-rulers-4.JPG'], communique:'/communique/communique_9th.pdf' },
+  { year:'11th', title:'11th edition · calendar year to be verified', venue:'Abuja', description:'An archive flyer for the 11th edition is available. The original photograph dates and communiqué will be matched when the historical archive is connected.', photos:['summit-archive/11th-summit-flyer.jpg'] },
   { year:'2026', title:'13th edition', venue:'Yar’Adua Centre · Abuja', description:'The 13th edition was held on 30 November 2026 under the theme “Maximizing the Potentials of Traditional Rulers as Key Influencers of National Prosperity.”', photos:['13th Summit pictures/Copy of DSC_5704.JPG','13th Summit pictures/Copy of DSC_5843.JPG','13th Summit pictures/Copy of DSC_5717.JPG','13th Summit pictures/Copy of DSC_5702.JPG','13th Summit pictures/Copy of DSC_5474.JPG','13th Summit pictures/Copy of DSC_5851.JPG','13th Summit pictures/Copy of DSC_5689.JPG','13th Summit pictures/Copy of DSC_0078(1).JPG','13th Summit pictures/Copy of DSC_5739.JPG','13th Summit pictures/Copy of DSC_0095(1).JPG'], communique:'/communique/13th-national-development-mega-summit-communique.pdf' },
 ];
 
@@ -24,7 +25,7 @@ const historicalCommuniques = [
 ];
 
 export function SummitYearExplorer(){
-  const [editionIndex,setEditionIndex]=useState(2);
+  const [editionIndex,setEditionIndex]=useState(3);
   const [photoIndex,setPhotoIndex]=useState(0);
   const edition=editions[editionIndex];
   const selectEdition=(next:number)=>{setEditionIndex(next);setPhotoIndex(0)};

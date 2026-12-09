@@ -11,7 +11,7 @@
 .convoke-template .hero-nav .nav > a:not(.btn).active { color: #fff; }
 .summit-intro { max-width: 42rem; color: #52735a; margin-bottom: 3rem; }
 .year-explorer { margin-top: 2rem; }
-.year-timeline { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.year-timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .year-timeline button { border: 0; border-right: 1px solid var(--line); background: transparent; padding: 1.25rem 1rem; text-align: left; cursor: pointer; transition: background .25s ease, color .25s ease, transform .25s ease; }
 .year-timeline button:last-child { border-right: 0; }
 .year-timeline button:hover, .year-timeline button.active { background: var(--dark); color: #fff; transform: translateY(-3px); }
