@@ -1,3 +1,3 @@
-import AlternativeHome from './alternative/page';
+import AlternativeHome from '../components/HomePage';
 
 export default AlternativeHome;
