@@ -4,6 +4,27 @@
     {
       "Action": "UPSERT",
       "ResourceRecordSet": {
+        "Name": "ndmstr.com.",
+        "Type": "A",
+        "AliasTarget": {
+          "HostedZoneId": "Z2FDTNDATAQYW2",
+          "DNSName": "d2my1wtoctnclg.cloudfront.net.",
+          "EvaluateTargetHealth": false
+        }
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "www.ndmstr.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [{"Value": "d2my1wtoctnclg.cloudfront.net."}]
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
         "Name": "_6e2eb540d35f9a9edd05d31839e803bd.ndmstr.com.",
         "Type": "CNAME",
         "TTL": 300,
