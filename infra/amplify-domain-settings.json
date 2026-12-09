@@ -1,0 +1,5 @@
+[
+  {"prefix": "", "branchName": "main"},
+  {"prefix": "www", "branchName": "main"},
+  {"prefix": "dev", "branchName": "dev"}
+]

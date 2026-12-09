@@ -1,0 +1,32 @@
+{
+  "Comment": "Verify ndmstr.com for Amazon SES",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "ptnbsy7mtm66hq7n5c72uf7df4avpsm6._domainkey.ndmstr.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [{"Value": "ptnbsy7mtm66hq7n5c72uf7df4avpsm6.dkim.amazonses.com."}]
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "in3cxvxpropojcx3exq67pqoauphfxuq._domainkey.ndmstr.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [{"Value": "in3cxvxpropojcx3exq67pqoauphfxuq.dkim.amazonses.com."}]
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "hb6fv5jshstrdj2xgtvloa7vsis2w3yj._domainkey.ndmstr.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [{"Value": "hb6fv5jshstrdj2xgtvloa7vsis2w3yj.dkim.amazonses.com."}]
+      }
+    }
+  ]
+}

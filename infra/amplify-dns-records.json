@@ -1,0 +1,23 @@
+{
+  "Comment": "Amplify certificate and dev branch records",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "_6e2eb540d35f9a9edd05d31839e803bd.ndmstr.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [{"Value": "_962b494866c90c8bd02a0c648db7d6ff.wzccmgtwzk.acm-validations.aws."}]
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "dev.ndmstr.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [{"Value": "d2my1wtoctnclg.cloudfront.net."}]
+      }
+    }
+  ]
+}

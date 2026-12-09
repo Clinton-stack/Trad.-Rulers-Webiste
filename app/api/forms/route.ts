@@ -1,8 +1,14 @@
 import {NextResponse} from 'next/server';
+import {SESv2Client,SendEmailCommand} from '@aws-sdk/client-sesv2';
+
+export const runtime='nodejs';
+
+const ses=new SESv2Client({});
+
 export async function POST(request:Request){
   const payload=await request.json();
   if(!payload?.name||!payload?.email||!payload?.message)return NextResponse.json({error:'Missing required fields'},{status:400});
-  console.info('NDMSTR form submission',{
+  const normalised={
     kind:payload.kind||'contact',
     title:payload.title||'',
     name:payload.name,
@@ -11,6 +17,31 @@ export async function POST(request:Request){
     organisation:payload.organisation||'',
     state:payload.state||'',
     message:payload.message,
-  });
+  };
+
+  if(process.env.SES_FORM_ENABLED==='true'&&process.env.FORM_SENDER){
+    const formType=normalised.kind==='registration'?'Register interest':'Contact enquiry';
+    const subject=`NDMSTR ${formType}: ${normalised.title?`${normalised.title} `:''}${normalised.name}`;
+    const rows=[
+      ['Form',formType],['Title',normalised.title],['Name',normalised.name],['Email',normalised.email],
+      ['Phone',normalised.phone],['Organisation / palace',normalised.organisation],['State',normalised.state],['Message',normalised.message],
+    ].map(([label,value])=>`<tr><th style="text-align:left;padding:8px 14px 8px 0">${escapeHtml(label)}</th><td style="padding:8px 0">${escapeHtml(value||'Not provided')}</td></tr>`).join('');
+    const text=[
+      `NDMSTR ${formType}`,`Title: ${normalised.title||'Not provided'}`,`Name: ${normalised.name}`,`Email: ${normalised.email}`,
+      `Phone: ${normalised.phone||'Not provided'}`,`Organisation / palace: ${normalised.organisation||'Not provided'}`,
+      `State: ${normalised.state||'Not provided'}`,'','Message:',normalised.message,
+    ].join('\n');
+    const clientEmail=normalised.email;
+    await ses.send(new SendEmailCommand({
+      FromEmailAddress:process.env.FORM_SENDER,
+      Destination:{ToAddresses:[process.env.FORM_RECIPIENT||'mekarans@yahoo.com']},
+      ReplyToAddresses:[clientEmail],
+      Content:{Simple:{Subject:{Data:subject,Charset:'UTF-8'},Body:{Text:{Data:text,Charset:'UTF-8'},Html:{Data:`<div style="font-family:Arial,sans-serif;color:#102d22"><h2>${escapeHtml(subject)}</h2><table>${rows}</table></div>`,Charset:'UTF-8'}}}},
+    }));
+  }else{
+    console.info('NDMSTR form submission',normalised);
+  }
   return NextResponse.json({ok:true});
 }
+
+function escapeHtml(value=''){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')}
