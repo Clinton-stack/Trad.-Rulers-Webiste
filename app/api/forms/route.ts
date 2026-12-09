@@ -22,6 +22,12 @@ export async function POST(request:Request){
   const requests=(recentRequests.get(ip)||[]).filter(timestamp=>now-timestamp<windowMs);
   if(requests.length>=maxRequests)return NextResponse.json({error:'Too many requests. Please try again later.'},{status:429});
   requests.push(now);recentRequests.set(ip,requests);
+  if(process.env.TURNSTILE_SECRET_KEY){
+    if(!payload.turnstileToken)return NextResponse.json({error:'Security verification required'},{status:403});
+    const verification=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({secret:process.env.TURNSTILE_SECRET_KEY,response:payload.turnstileToken,remoteip:ip})});
+    const result=await verification.json() as {success?:boolean};
+    if(!verification.ok||!result.success)return NextResponse.json({error:'Security verification failed'},{status:403});
+  }
   const normalised={
     kind:payload.kind||'contact',
     title:payload.title||'',
