@@ -1,7 +1,7 @@
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 
 const ses = new SESv2Client({});
-const recipient = process.env.FORM_RECIPIENT || 'mekarans@yahoo.com';
+const recipients = (process.env.FORM_RECIPIENT || 'mekarans@yahoo.com').split(',').map((value) => value.trim()).filter(Boolean);
 const sender = process.env.FORM_SENDER;
 
 const escapeHtml = (value = '') => String(value)
@@ -27,6 +27,9 @@ export const handler = async (event) => {
 
   if (!payload.name || !payload.email || !payload.message) {
     return response(400, { error: 'Name, email and message are required' });
+  }
+  if (payload.website) {
+    return response(200, { ok: true });
   }
 
   const formType = payload.kind === 'registration' ? 'Register interest' : 'Contact enquiry';
@@ -56,7 +59,7 @@ export const handler = async (event) => {
 
   await ses.send(new SendEmailCommand({
     FromEmailAddress: sender,
-    Destination: { ToAddresses: [recipient] },
+    Destination: { ToAddresses: recipients },
     ReplyToAddresses: [payload.email],
     Content: {
       Simple: {

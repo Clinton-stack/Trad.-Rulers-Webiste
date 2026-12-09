@@ -7,7 +7,7 @@
       "Resource": "arn:aws:ses:eu-central-1:752159294889:identity/ndmstr.com",
       "Condition": {
         "StringEquals": {
-          "ses:FromAddress": "forms@ndmstr.com"
+          "ses:FromAddress": "contact@ndmstr.com"
         }
       }
     }

@@ -8,7 +8,7 @@ This template keeps the website serverless:
 
 ## Before deployment
 
-1. Verify `forms@ndmstr.com` (or another sender address) in Amazon SES. If the AWS account is still in the SES sandbox, verify `mekarans@yahoo.com` as a recipient too, or request production access.
+1. Verify `contact@ndmstr.com` in Amazon SES. If the AWS account is still in the SES sandbox, verify both `mekarans@yahoo.com` and `contact@ndmstr.com` as recipients too, or request production access.
 2. Deploy in the AWS region selected for the website:
 
 ```bash

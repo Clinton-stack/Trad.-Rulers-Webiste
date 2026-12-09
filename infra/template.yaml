@@ -5,11 +5,11 @@ Description: NDMSTR serverless forms and media storage
 Parameters:
   FormSender:
     Type: String
-    Default: forms@ndmstr.com
+    Default: contact@ndmstr.com
     Description: SES-verified address used as the From address
   FormRecipient:
     Type: String
-    Default: mekarans@yahoo.com
+    Default: mekarans@yahoo.com,contact@ndmstr.com
   AllowedOrigin:
     Type: String
     Default: https://ndmstr.com
@@ -46,7 +46,10 @@ Resources:
         - Statement:
             - Effect: Allow
               Action: ses:SendEmail
-              Resource: '*'
+              Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/ndmstr.com
+              Condition:
+                StringEquals:
+                  ses:FromAddress: !Ref FormSender
       Events:
         Submit:
           Type: HttpApi

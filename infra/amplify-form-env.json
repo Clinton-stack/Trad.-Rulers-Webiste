@@ -1,5 +1,5 @@
 {
   "SES_FORM_ENABLED": "true",
-  "FORM_SENDER": "forms@ndmstr.com",
-  "FORM_RECIPIENT": "mekarans@yahoo.com"
+  "FORM_SENDER": "contact@ndmstr.com",
+  "FORM_RECIPIENT": "mekarans@yahoo.com,contact@ndmstr.com"
 }

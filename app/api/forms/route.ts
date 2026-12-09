@@ -4,10 +4,19 @@ import {SESv2Client,SendEmailCommand} from '@aws-sdk/client-sesv2';
 export const runtime='nodejs';
 
 const ses=new SESv2Client({});
+const recentRequests=new Map<string,number[]>();
+const windowMs=10*60*1000;
+const maxRequests=5;
 
 export async function POST(request:Request){
   const payload=await request.json();
   if(!payload?.name||!payload?.email||!payload?.message)return NextResponse.json({error:'Missing required fields'},{status:400});
+  if(payload.website)return NextResponse.json({ok:true});
+  const ip=(request.headers.get('x-forwarded-for')||request.headers.get('x-real-ip')||'unknown').split(',')[0].trim();
+  const now=Date.now();
+  const requests=(recentRequests.get(ip)||[]).filter(timestamp=>now-timestamp<windowMs);
+  if(requests.length>=maxRequests)return NextResponse.json({error:'Too many requests. Please try again later.'},{status:429});
+  requests.push(now);recentRequests.set(ip,requests);
   const normalised={
     kind:payload.kind||'contact',
     title:payload.title||'',
@@ -34,7 +43,7 @@ export async function POST(request:Request){
     const clientEmail=normalised.email;
     await ses.send(new SendEmailCommand({
       FromEmailAddress:process.env.FORM_SENDER,
-      Destination:{ToAddresses:[process.env.FORM_RECIPIENT||'mekarans@yahoo.com']},
+      Destination:{ToAddresses:(process.env.FORM_RECIPIENT||'mekarans@yahoo.com').split(',').map(value=>value.trim()).filter(Boolean)},
       ReplyToAddresses:[clientEmail],
       Content:{Simple:{Subject:{Data:subject,Charset:'UTF-8'},Body:{Text:{Data:text,Charset:'UTF-8'},Html:{Data:`<div style="font-family:Arial,sans-serif;color:#102d22"><h2>${escapeHtml(subject)}</h2><table>${rows}</table></div>`,Charset:'UTF-8'}}}},
     }));
