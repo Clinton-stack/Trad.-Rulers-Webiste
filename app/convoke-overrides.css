@@ -23,4 +23,7 @@
 @media(max-width:760px){.convoke-template .carousel-tabs{grid-template-columns:1fr}.convoke-template .carousel-tabs button{border-right:0;border-bottom:1px solid var(--line);grid-template-columns:auto 1fr;align-items:center}.convoke-template .carousel-tabs button:last-child{border-bottom:0}.convoke-template .carousel-stage{grid-template-columns:1fr;gap:1rem}.convoke-template .carousel-copy{padding:1.5rem}.convoke-template .carousel-image{aspect-ratio:4/3}}
 .convoke-template .footer-brand-column .brand-copy{min-width:290px!important;text-align:left!important}.convoke-template .footer-brand-column .brand-copy small{max-width:290px!important;white-space:nowrap!important}
 .convoke-template .venue-grid .image-frame{aspect-ratio:4/5!important;background:#f3f0e7}.convoke-template .venue-grid .image-frame img{object-fit:cover!important;object-position:center top!important}
+.convoke-template .speaker .portrait{background:#e8eee7;border:1px solid rgba(14,58,39,.12)}
+.convoke-template .speaker .portrait img{object-fit:cover!important;object-position:center 18%!important;filter:saturate(.94) contrast(1.03);transition:transform .65s cubic-bezier(.22,1,.36,1),filter .35s ease!important}
+.convoke-template .speaker:hover .portrait img{transform:scale(1.045);filter:saturate(1) contrast(1.05)}
 @media(max-width:760px){.convoke-template .footer-brand-column .brand-copy{min-width:0!important}.convoke-template .footer-brand-column .brand-copy small{white-space:normal!important}}
