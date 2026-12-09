@@ -1,0 +1,77 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: NDMSTR serverless forms and media storage
+
+Parameters:
+  FormSender:
+    Type: String
+    Default: forms@ndmstr.com
+    Description: SES-verified address used as the From address
+  FormRecipient:
+    Type: String
+    Default: mekarans@yahoo.com
+  AllowedOrigin:
+    Type: String
+    Default: https://ndmstr.com
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    MemorySize: 256
+    Timeout: 10
+    Environment:
+      Variables:
+        FORM_SENDER: !Ref FormSender
+        FORM_RECIPIENT: !Ref FormRecipient
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+
+Resources:
+  FormsApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowHeaders:
+          - content-type
+        AllowMethods:
+          - POST
+          - OPTIONS
+  FormsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: forms/
+      Handler: index.handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ses:SendEmail
+              Resource: '*'
+      Events:
+        Submit:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref FormsApi
+            Path: /forms
+            Method: POST
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+
+Outputs:
+  FormsEndpoint:
+    Description: Public HTTPS endpoint for the website forms
+    Value: !Sub https://${FormsApi}.execute-api.${AWS::Region}.amazonaws.com/forms
+  MediaBucketName:
+    Value: !Ref MediaBucket

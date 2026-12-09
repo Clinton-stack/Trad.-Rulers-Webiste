@@ -1,0 +1,22 @@
+# NDMSTR AWS infrastructure
+
+This template keeps the website serverless:
+
+- `FormsApi` is an API Gateway HTTP API.
+- `FormsFunction` is a Node.js 20 Lambda function that sends structured HTML and plain-text messages through Amazon SES.
+- `MediaBucket` is a private, encrypted, versioned S3 bucket for summit photographs, publications and future uploads.
+
+## Before deployment
+
+1. Verify `forms@ndmstr.com` (or another sender address) in Amazon SES. If the AWS account is still in the SES sandbox, verify `mekarans@yahoo.com` as a recipient too, or request production access.
+2. Deploy in the AWS region selected for the website:
+
+```bash
+sam build --template-file infra/template.yaml
+sam deploy --guided --template-file .aws-sam/build/template.yaml
+```
+
+3. Copy the `FormsEndpoint` output into the hosting environment as `NEXT_PUBLIC_FORMS_ENDPOINT`.
+4. Upload media with an authenticated S3 workflow. The bucket remains private; public access should be served through CloudFront or signed URLs rather than opening the bucket.
+
+The Lambda uses the visitor's email only as `Reply-To`; it is never used as the sender. This keeps SES sender verification and form replies predictable.

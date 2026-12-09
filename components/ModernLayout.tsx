@@ -5,7 +5,7 @@ import { useState } from "react";
 export function ModernLayout({ active, children }: { active: string; children: React.ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [notice, setNotice] = useState(true);
-  const links = [["Programme", "/summit"], ["Voices", "/acclamation"], ["About the Summit", "/aboutus"], ["Contact", "/contact"]];
+  const links = [["Programme", "/summit"], ["Voices", "/acclamation"], ["About the Summit", "/aboutus"], ["CTRA", "/ctra"], ["Contact", "/contact"]];
 
   return <main className="modern-site">
     {notice && <div className="modern-notice"><b>NDMSTR · NEXT EDITION</b><span>Registration details and dates will be announced soon.</span><button onClick={() => setNotice(false)} aria-label="Dismiss notice">×</button></div>}
