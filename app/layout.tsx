@@ -3,6 +3,7 @@ import "./globals.css";
 import "./modern.css";
 import "./alternative.css";
 import "./convoke-overrides.css";
+import "./old.css";
 
 export const metadata: Metadata = {
   title: "National Development Mega-Summit of Traditional Rulers",
