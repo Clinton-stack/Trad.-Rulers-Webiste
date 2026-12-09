@@ -12,11 +12,10 @@
 .about-gallery-grid figcaption { position:absolute; inset:auto 0 0; display:flex; flex-direction:column; gap:.15rem; padding:3.5rem 1rem .9rem; color:#fff; background:linear-gradient(transparent,rgba(16,44,32,.9)); }
 .about-gallery-grid figcaption strong { font-size:1rem; }
 .about-gallery-grid figcaption span { font-size:.75rem; color:#dcebdc; }
-.cohost-logo { width:92px; height:62px; display:flex; align-items:center; justify-content:flex-start; margin-bottom:4px; }
-.cohost-logo img { width:100%; height:100%; object-fit:contain; object-position:center; }
-.cohost-logo .noa-logo { transform:scale(1.85); }
-.cohost-logo .ncac-logo { transform:scale(2.15); }
-.cohost-mark { width:100%; height:62px; min-height:62px; padding:0 12px; border:2px solid #b48735; color:#b48735; font-weight:800; letter-spacing:.08em; font-size:1.05rem; justify-content:center; }
+.cohost-logo { width:100%; height:150px; display:grid; place-items:center; margin:0; padding:0; background:transparent; border:0; }
+.cohost-logo img { width:150px; height:150px; object-fit:contain; object-position:center; transform:none!important; }
+.cohost-mark { width:100%; height:150px; min-height:150px; padding:0; border:0; background-color:transparent!important; color:transparent; justify-content:center; }
+.cohost-logo.cohost-mark { background-size:150px 150px; }
 .about-publication-cards .text-link { margin:16px 20px 0; }
 .optional { font-size:.75rem; font-weight:400; color:#52735a; }
 @media (max-width:760px) { .about-attendance-grid,.about-gallery-grid { grid-template-columns:1fr; } .about-gallery-heading { display:block; } .about-gallery-heading p { margin-top:1rem; } }
