@@ -41,6 +41,6 @@ export default function OldHome() {
       <div className="old-columns"><article><h3>13TH EDITION</h3><p>The 13th edition was held on 30 November 2026 at Yar&apos;Adua Centre, Abuja.</p><a href="/summit">View summit archive</a></article><article><h3>COMMUNIQUÉS</h3><p>Read the official communiqués and discover the recommendations that have come from previous gatherings.</p><a href="/summit#communique">Read the communiqués</a></article><article><h3>VOICES</h3><p>Explore the leaders, speakers and institutions that have shaped the Summit since its inaugural gathering.</p><a href="/acclamation">Meet the voices</a></article></div>
     </section>
     <section className="old-contact" id="contact"><h2>CONTACT US</h2><p>For enquiries, registration information and partnership opportunities, contact the Summit bureau.</p><p><strong>Lamido&apos;s Palace, Akko</strong><br />Gombe, Gombe State, Nigeria<br /><a href="mailto:mekarans@yahoo.com">mekarans@yahoo.com</a><br />0802 366 8312</p></section>
-    <footer><div><a href="/">View the current website</a> · <a href="/modern">View the modern version</a></div><p>Copyright © National Development Mega-Summit of Traditional Rulers</p></footer>
+      <footer><div><a href="/">View the current website</a></div><p>Copyright © National Development Mega-Summit of Traditional Rulers</p></footer>
   </main>;
 }
