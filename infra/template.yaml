@@ -9,7 +9,7 @@ Parameters:
     Description: SES-verified address used as the From address
   FormRecipient:
     Type: String
-    Default: mekarans@yahoo.com,contact@ndmstr.com
+    Default: mekarans@yahoo.com,clintonemenari1@gmail.com
   AllowedOrigin:
     Type: String
     Default: https://ndmstr.com
