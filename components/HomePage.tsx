@@ -3,7 +3,8 @@ import {useRef,useState} from 'react';
 import {Header,Footer,Photo,HeroSlideshow,Label,Arrow,Reveal} from './convoke-shared';
 import {info,images} from './convoke-data';
 import {ArchiveSwitcher} from './ArchiveSwitcher';
-const gallery=['archive/2026/01.JPG','archive/2026/DSC_5883.JPG','archive/2026/03.JPG','archive/2026/04.JPG'];
+import {siteImages} from './site-images';
+const gallery=siteImages.home.inPictures;
 const homeVoices=[
   {name:'Late President Umaru Musa Yar’Adua',role:'Former President of Nigeria and founding voice',image:'voices/umaru-yar-adua.jpg',quote:'The holding of this summit at this time is a clear testimony to your constancy, your abiding faith in Nigeria, and your patriotic resolve to be effective partners in our journey of national regeneration.',year:'2008'},
   {name:'Dr Garba Abari',role:'Former Director-General, NOA',image:'voices/garba-abari-cropped.png',quote:'I will like to commend the organizers of this great gathering for this initiative as I urge us all to participate and be active and as well contribute generously to the discourse.',year:'2016'},
