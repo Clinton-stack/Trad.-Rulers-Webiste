@@ -4,7 +4,7 @@ import {Arrow,Photo} from './convoke-shared';
 
 const editions=[
  {year:'2008',title:'Inaugural gathering',venue:'Yar’Adua Centre · Abuja',image:'archive/2008/inaugural.jpg',description:'The first national gathering opened the Summit’s continuing conversation around traditional leadership and national development.'},
- {year:'2018',title:'10th edition with Vice President Osinbajo',venue:'Abuja',image:'archive/2026/DSC_5474.JPG',description:'The tenth edition brought traditional rulers and national stakeholders together for another major exchange of ideas and experience.'},
+ {year:'2018',title:'10th edition with Vice President Osinbajo',venue:'Abuja',image:'archive/2018/IMG_0202.JPG',description:'The tenth edition brought traditional rulers and national stakeholders together for another major exchange of ideas and experience.'},
  {year:'2026',title:'13th edition',venue:'Yar’Adua Centre · Abuja',image:'archive/2026/01.JPG',description:'The 13th edition was held on 30 November 2026 under the theme “Maximizing the Potentials of Traditional Rulers as Key Influencers of National Prosperity.”',communique:'/communique/13th-national-development-mega-summit-communique.pdf'},
 ];
 
