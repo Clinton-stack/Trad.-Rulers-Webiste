@@ -57,12 +57,18 @@ export async function POST(request:Request){
       `State: ${normalised.state||'Not provided'}`,'','Message:',normalised.message,
     ].join('\n');
     const clientEmail=normalised.email;
-    await ses.send(new SendEmailCommand({
-      FromEmailAddress:process.env.FORM_SENDER,
-      Destination:{ToAddresses:recipients},
-      ReplyToAddresses:[clientEmail],
-      Content:{Simple:{Subject:{Data:subject,Charset:'UTF-8'},Body:{Text:{Data:text,Charset:'UTF-8'},Html:{Data:`<div style="font-family:Arial,sans-serif;color:#102d22"><h2>${escapeHtml(subject)}</h2><table>${rows}</table></div>`,Charset:'UTF-8'}}}},
-    }));
+    try{
+      await ses.send(new SendEmailCommand({
+        FromEmailAddress:process.env.FORM_SENDER,
+        Destination:{ToAddresses:recipients},
+        ReplyToAddresses:[clientEmail],
+        Content:{Simple:{Subject:{Data:subject,Charset:'UTF-8'},Body:{Text:{Data:text,Charset:'UTF-8'},Html:{Data:`<div style="font-family:Arial,sans-serif;color:#102d22"><h2>${escapeHtml(subject)}</h2><table>${rows}</table></div>`,Charset:'UTF-8'}}}},
+      }));
+    }catch(error){
+      const deliveryError=error as {name?:string;message?:string};
+      console.error('NDMSTR form delivery failed',deliveryError.name||'UnknownError',deliveryError.message||'Unknown error');
+      return NextResponse.json({error:'Email delivery is temporarily unavailable'},{status:502});
+    }
   }
   return NextResponse.json({ok:true});
 }

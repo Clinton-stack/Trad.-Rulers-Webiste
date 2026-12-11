@@ -8,6 +8,7 @@ frontend:
       commands:
         - npm run lint
         - npm run typecheck
+        - env | grep -e SES_FORM_ENABLED -e SES_REGION -e FORM_SENDER -e FORM_RECIPIENT >> .env.production
         - npm run build
   artifacts:
     baseDirectory: .next
