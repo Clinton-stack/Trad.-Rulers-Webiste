@@ -1,4 +1,12 @@
+import type { Metadata } from 'next';
 import {ConvokeSubpage} from '../../components/ConvokeSubpage';
 import {Label,Arrow} from '../../components/convoke-shared';
 import {InquiryForm} from '../../components/InquiryForm';
+
+export const metadata: Metadata = {
+  title: 'Contact and Enquiries',
+  description: 'Contact the National Development Mega-Summit bureau for invitations, programme enquiries, partnerships, publications and registration interest.',
+  alternates: { canonical: '/contact' },
+};
+
 export default function Contact(){return <ConvokeSubpage eyebrow="Contact and enquiries" title={<>KEEP THE<br/>CONVERSATION<br/>MOVING</>} lead="For invitations, programme enquiries, partnership and registration interest, contact the Summit bureau." image="archive/2018/yaradua-centre-rulers.JPG" imageAlt="Yar’Adua Centre, Abuja"><section className="section contact-grid" id="enquiries"><div className="contact-info"><Label>Summit bureau</Label><h2>WE’D LIKE<br/>TO HEAR<br/>FROM YOU</h2><h3>Centre for Traditional Rulers Advancement</h3><p>453 Arab Road, Kubwa, Abuja, FCT</p><h3>Email</h3><a href="mailto:mekarans@yahoo.com">mekarans@yahoo.com ↗</a><h3>Enquiries</h3><a href="tel:+23480363508082">Nwadi · 080363508082 ↗</a><a href="tel:+2348023668312">Kalu · 08023668312 ↗</a><a href="tel:+2348056716194">Yomi · 08056716194 ↗</a></div><div className="contact-note"><Label>14th edition</Label><strong>COMING SOON</strong><span>DATE AND HOST STATE TO BE ANNOUNCED</span><p>The 13th edition was held on 30 November 2026. Share your interest in the 14th edition and the secretariat will provide updates when details are confirmed.</p><a className="btn gold" href="#registration">Register interest <Arrow/></a></div></section><section className="section forms-grid" id="contact-form"><div><Label>Contact the bureau</Label><h2>SEND AN<br/>ENQUIRY</h2><p>For invitations, programme questions and partnerships, use the form and the secretariat will respond.</p></div><InquiryForm kind="contact"/></section><section className="section forms-grid" id="registration"><div><Label>Next summit</Label><h2>REGISTER<br/>INTEREST</h2><p>The 14th edition is still being planned. This form records interest and is not a confirmed event registration.</p></div><InquiryForm kind="registration"/></section><section className="final-cta"><Label>Co-hosted by NOA × NCAC × TRADWIN</Label><h2>A SHARED TABLE<br/>STARTS HERE</h2></section></ConvokeSubpage>}

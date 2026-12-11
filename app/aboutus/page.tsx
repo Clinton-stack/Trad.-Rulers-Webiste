@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ConvokeSubpage } from '../../components/ConvokeSubpage';
 import { Label, Photo } from '../../components/convoke-shared';
 import { siteImages } from '../../components/site-images';
@@ -36,6 +37,12 @@ const foundingFathers = [
 ];
 
 const aboutGallery = siteImages.about.gallery;
+
+export const metadata: Metadata = {
+  title: 'About the Summit',
+  description: 'Learn how the National Development Mega-Summit of Traditional Rulers began in Abuja in 2008 and continues to support national unity, peace and cultural understanding.',
+  alternates: { canonical: '/aboutus' },
+};
 
 export default function AboutUs() {
   return <ConvokeSubpage eyebrow="About the Mega-Summit" title={<>A NATIONAL<br/>CONVERSATION.</>} lead="Nigeria’s most dominant forum of traditional rulers, bringing heritage, leadership and national development into one continuing conversation." image={siteImages.about.hero} imageAlt="Traditional rulers gathered at the Mega-Summit in Abuja">
