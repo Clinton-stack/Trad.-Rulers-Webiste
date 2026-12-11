@@ -2,5 +2,19 @@
 .cohost-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;border:0}.cohost-list>div{min-height:270px;padding:26px 26px 24px;background:linear-gradient(145deg,#fbfdf9,#eef7ec);border:1px solid #c9d9cc;border-top:4px solid var(--gold);border-radius:4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:13px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.cohost-list>div:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(16,44,32,.1);border-color:#a77b32}.cohost-logo{width:100%;height:125px;display:grid;place-items:center;background:#fff;border:1px solid #dfe9df;border-radius:3px;padding:16px}.cohost-logo img{width:100%;height:100%;object-fit:contain}.cohost-logo .noa-logo{padding:5px}.cohost-logo .ncac-logo{padding:0}.cohost-logo.cohost-mark{background:var(--deep);color:var(--gold);border-color:var(--deep);font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(1.7rem,3vw,2.7rem);letter-spacing:.08em}.cohost-list strong{font-size:1.7rem;color:#a77b32;line-height:1}.cohost-list span{font-size:.96rem;line-height:1.35;color:#52735a}.founder-credit{margin-top:28px;color:#52735a;font-size:.95rem;line-height:1.45}@media(max-width:760px){.cohost-list{grid-template-columns:1fr}.cohost-list>div{min-height:0}}
 .cohost-logo.cohost-mark{background-color:#fff!important;background-image:url('/images/branding/tradwin-logo.png');background-position:center;background-repeat:no-repeat;background-size:contain}.cohost-logo.cohost-mark span{display:none}
 .convoke-template .about-objectives{padding-top:56px;padding-bottom:56px}
+.council-band{background:var(--light)}
+.council-section{padding-top:72px;padding-bottom:78px}
+.council-band .heading-row{align-items:end}
+.council-band h2,.founding-fathers h2{font-size:clamp(3rem,6vw,6.6rem);line-height:.86}
+.council-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:48px;background:var(--line);border:1px solid var(--line)}
+.council-grid article{min-height:180px;padding:24px;background:#fbfdf8;transition:background .25s ease,transform .25s ease}
+.council-grid article:hover{background:#fff;transform:translateY(-4px);position:relative;z-index:1;box-shadow:0 12px 26px rgba(16,44,32,.1)}
+.council-grid span,.founding-fathers-grid span{display:block;color:#a77b32;font-weight:800;letter-spacing:.08em;font-size:.8rem}
+.council-grid strong{display:block;margin-top:18px;color:#52735a;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.council-grid p{margin-top:12px;line-height:1.4}
+.founding-fathers{padding-top:76px;padding-bottom:78px}
+.founding-fathers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:48px}
+.founding-fathers-grid article{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:22px 0;border-top:1px solid var(--line)}
+.founding-fathers-grid p{line-height:1.45}
 .convoke-template .about-mission{padding-top:64px}
-@media(max-width:760px){.convoke-template .about-objectives{padding-top:48px;padding-bottom:48px}.convoke-template .about-mission{padding-top:52px}}
+@media(max-width:760px){.convoke-template .about-objectives{padding-top:48px;padding-bottom:48px}.convoke-template .about-mission{padding-top:52px}.council-section,.founding-fathers{padding-top:52px;padding-bottom:56px}.council-grid,.founding-fathers-grid{grid-template-columns:1fr}.council-grid{margin-top:32px}.council-grid article{min-height:0}.founding-fathers-grid{margin-top:32px}}
