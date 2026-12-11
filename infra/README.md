@@ -17,6 +17,10 @@ sam deploy --guided --template-file .aws-sam/build/template.yaml
 ```
 
 3. Copy the `FormsEndpoint` output into the hosting environment as `NEXT_PUBLIC_FORMS_ENDPOINT`.
+   If the site uses the built-in Next.js `/api/forms` route instead, configure these Amplify
+   server environment variables: `SES_FORM_ENABLED=true`, `SES_REGION=eu-central-1`,
+   `FORM_SENDER=contact@ndmstr.com`, and
+   `FORM_RECIPIENT=mekarans@yahoo.com,clintonemenari1@gmail.com`.
 4. Upload media with an authenticated S3 workflow. The bucket remains private; public access should be served through CloudFront or signed URLs rather than opening the bucket.
 
 The Lambda uses the visitor's email only as `Reply-To`; it is never used as the sender. This keeps SES sender verification and form replies predictable.

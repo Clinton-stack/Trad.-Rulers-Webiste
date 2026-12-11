@@ -3,7 +3,8 @@ import {SESv2Client,SendEmailCommand} from '@aws-sdk/client-sesv2';
 
 export const runtime='nodejs';
 
-const ses=new SESv2Client({});
+const ses=new SESv2Client({region:process.env.SES_REGION||process.env.AWS_REGION||'eu-central-1'});
+const recipients=(process.env.FORM_RECIPIENT||'mekarans@yahoo.com,clintonemenari1@gmail.com').split(',').map(value=>value.trim()).filter(Boolean);
 const recentRequests=new Map<string,number[]>();
 const windowMs=10*60*1000;
 const maxRequests=5;
@@ -39,7 +40,11 @@ export async function POST(request:Request){
     message:payload.message,
   };
 
-  if(process.env.SES_FORM_ENABLED==='true'&&process.env.FORM_SENDER){
+  if(process.env.SES_FORM_ENABLED!=='true'||!process.env.FORM_SENDER){
+    console.error('NDMSTR form delivery is not configured: set SES_FORM_ENABLED=true and FORM_SENDER');
+    return NextResponse.json({error:'Email delivery is temporarily unavailable'},{status:503});
+  }
+  {
     const formType=normalised.kind==='registration'?'Register interest':'Contact enquiry';
     const subject=`NDMSTR ${formType}: ${normalised.title?`${normalised.title} `:''}${normalised.name}`;
     const rows=[
@@ -54,12 +59,10 @@ export async function POST(request:Request){
     const clientEmail=normalised.email;
     await ses.send(new SendEmailCommand({
       FromEmailAddress:process.env.FORM_SENDER,
-      Destination:{ToAddresses:(process.env.FORM_RECIPIENT||'mekarans@yahoo.com').split(',').map(value=>value.trim()).filter(Boolean)},
+      Destination:{ToAddresses:recipients},
       ReplyToAddresses:[clientEmail],
       Content:{Simple:{Subject:{Data:subject,Charset:'UTF-8'},Body:{Text:{Data:text,Charset:'UTF-8'},Html:{Data:`<div style="font-family:Arial,sans-serif;color:#102d22"><h2>${escapeHtml(subject)}</h2><table>${rows}</table></div>`,Charset:'UTF-8'}}}},
     }));
-  }else{
-    console.info('NDMSTR form submission',normalised);
   }
   return NextResponse.json({ok:true});
 }
