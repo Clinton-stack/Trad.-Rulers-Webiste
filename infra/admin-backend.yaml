@@ -1,0 +1,161 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: NDMSTR private interest register and invitation administration resources
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  CognitoAdminGroup:
+    Type: String
+    Default: ndmstr-admins
+    Description: Cognito group allowed to use the private admin dashboard
+
+Resources:
+  InterestTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Stores only registration-interest submissions that include future-updates consent.
+        must: Use on-demand billing, encryption at rest, point-in-time recovery, and the email lookup index.
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: emailNormalized
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: EmailIndex
+          KeySchema:
+            - AttributeName: emailNormalized
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  InvitationBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Holds invitation PDFs privately so the admin route can attach them to SES messages.
+        must: Block public access, encrypt objects, version the bucket, and deny insecure transport.
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+
+  InvitationBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Prevents accidental plaintext HTTP access to private invitation files.
+        must: Deny non-TLS requests without granting public access.
+    Properties:
+      Bucket: !Ref InvitationBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource:
+              - !GetAtt InvitationBucket.Arn
+              - !Sub ${InvitationBucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: false
+
+  AdminUserPool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Provides password-based sign-in for the private invitation dashboard.
+        must: Use email sign-in, strong passwords, optional MFA, and verified email attributes.
+    Properties:
+      UserPoolName: ndmstr-administrators
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 14
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          RequireUppercase: true
+      MfaConfiguration: OPTIONAL
+      EnabledMfas:
+        - SOFTWARE_TOKEN_MFA
+      UserPoolTags:
+        Application: NDMSTR
+        Purpose: AdminDashboard
+
+  AdminUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Public browser client used by the admin dashboard through Amplify Auth.
+        must: Never generate a client secret; enable token revocation and refresh-token rotation.
+    Properties:
+      UserPoolId: !Ref AdminUserPool
+      ClientName: ndmstr-admin-web
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      RefreshTokenRotation:
+        Feature: ENABLED
+        RetryGracePeriodSeconds: 10
+
+  AdminGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Restricts dashboard access to explicitly approved administrators.
+        must: Only members of this group may pass the application-level admin check.
+    Properties:
+      GroupName: !Ref CognitoAdminGroup
+      UserPoolId: !Ref AdminUserPool
+      Description: NDMSTR administrator access
+
+Outputs:
+  InterestTableName:
+    Value: !Ref InterestTable
+  InterestTableArn:
+    Value: !GetAtt InterestTable.Arn
+  InvitationBucketName:
+    Value: !Ref InvitationBucket
+  InvitationBucketArn:
+    Value: !GetAtt InvitationBucket.Arn
+  AdminUserPoolId:
+    Value: !Ref AdminUserPool
+  AdminUserPoolClientId:
+    Value: !Ref AdminUserPoolClient
+  AdminGroupName:
+    Value: !Ref AdminGroup

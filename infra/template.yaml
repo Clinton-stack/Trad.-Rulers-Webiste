@@ -13,6 +13,13 @@ Parameters:
   AllowedOrigin:
     Type: String
     Default: https://ndmstr.com
+  CognitoAdminGroup:
+    Type: String
+    Default: ndmstr-admins
+  InviteUnsubscribeSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
 
 Globals:
   Function:
@@ -24,6 +31,13 @@ Globals:
         FORM_SENDER: !Ref FormSender
         FORM_RECIPIENT: !Ref FormRecipient
         ALLOWED_ORIGIN: !Ref AllowedOrigin
+        INTEREST_TABLE_NAME: !Ref InterestTable
+        INTEREST_EMAIL_INDEX_NAME: EmailIndex
+        INVITATION_BUCKET: !Ref InvitationBucket
+        COGNITO_USER_POOL_ID: !Ref AdminUserPool
+        COGNITO_USER_POOL_CLIENT_ID: !Ref AdminUserPoolClient
+        COGNITO_ADMIN_GROUP: !Ref CognitoAdminGroup
+        INVITE_UNSUBSCRIBE_SECRET: !Ref InviteUnsubscribeSecret
 
 Resources:
   FormsApi:
@@ -50,6 +64,25 @@ Resources:
               Condition:
                 StringEquals:
                   ses:FromAddress: !Ref FormSender
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:GetItem
+                - dynamodb:Query
+                - dynamodb:Scan
+                - dynamodb:UpdateItem
+              Resource:
+                - !GetAtt InterestTable.Arn
+                - !Sub ${InterestTable.Arn}/index/EmailIndex
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+                - s3:PutObject
+              Resource: !Sub ${InvitationBucket.Arn}/invitations/*
+            - Effect: Allow
+              Action:
+                - ses:SendRawEmail
+              Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/ndmstr.com
       Events:
         Submit:
           Type: HttpApi
@@ -71,6 +104,83 @@ Resources:
         RestrictPublicBuckets: true
       VersioningConfiguration:
         Status: Enabled
+  InterestTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: emailNormalized
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: EmailIndex
+          KeySchema:
+            - AttributeName: emailNormalized
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+  InvitationBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+  AdminUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: ndmstr-administrators
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 14
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          RequireUppercase: true
+      MfaConfiguration: OPTIONAL
+      UserPoolTags:
+        Application: NDMSTR
+        Purpose: AdminDashboard
+  AdminUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref AdminUserPool
+      ClientName: ndmstr-admin-web
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      RefreshTokenRotation:
+        Feature: ENABLED
+        RetryGracePeriodSeconds: 10
+  AdminGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: !Ref CognitoAdminGroup
+      UserPoolId: !Ref AdminUserPool
+      Description: NDMSTR administrator access
 
 Outputs:
   FormsEndpoint:
@@ -78,3 +188,11 @@ Outputs:
     Value: !Sub https://${FormsApi}.execute-api.${AWS::Region}.amazonaws.com/forms
   MediaBucketName:
     Value: !Ref MediaBucket
+  InterestTableName:
+    Value: !Ref InterestTable
+  InvitationBucketName:
+    Value: !Ref InvitationBucket
+  AdminUserPoolId:
+    Value: !Ref AdminUserPool
+  AdminUserPoolClientId:
+    Value: !Ref AdminUserPoolClient

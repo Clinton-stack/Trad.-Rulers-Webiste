@@ -1,5 +1,27 @@
 # NDMSTR AWS infrastructure
 
+## Interest register and invitation dashboard
+
+The public registration form now has two separate behaviours:
+
+- A normal contact enquiry is emailed to `mekarans@yahoo.com` and `clintonemenari1@gmail.com` and is not added to a mailing list.
+- A registration-interest submission is only saved when the visitor ticks the future-updates consent checkbox. Those records are stored in the protected DynamoDB interest table.
+
+The `/admin` page uses a Cognito administrator account. It lists opted-in people, lets an administrator select recipients, uploads a private PDF letter to S3, and sends one SES email per selected recipient. Each invitation includes an unsubscribe link. The browser never receives AWS credentials.
+
+The `template.yaml` includes the serverless table, private invitation bucket, Cognito user pool/client/group, and the example forms Lambda. The live Next.js route still needs the equivalent permissions on its Amplify SSR execution role. `amplify-admin-policy.json` is the least-privilege policy template for that role; replace its placeholders before attaching it.
+
+Required Amplify environment variables are documented in the repository `.env.example`. The Cognito values must be present both as server variables and as `NEXT_PUBLIC_` variables for the browser sign-in screen.
+
+After deploying the stack, create the first administrator and add the user to the group:
+
+```bash
+aws cognito-idp admin-create-user --user-pool-id <USER_POOL_ID> --username <ADMIN_EMAIL> --user-attributes Name=email,Value=<ADMIN_EMAIL> --desired-delivery-mediums EMAIL --region <REGION>
+aws cognito-idp admin-add-user-to-group --user-pool-id <USER_POOL_ID> --username <ADMIN_EMAIL> --group-name ndmstr-admins --region <REGION>
+```
+
+The administrator should sign in through `/admin` and change the temporary password when Cognito requests it. Keep the unsubscribe secret and all SES/Turnstile server secrets out of Git.
+
 This template keeps the website serverless:
 
 - `FormsApi` is an API Gateway HTTP API.

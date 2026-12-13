@@ -1,0 +1,43 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StoreAndReadOptedInInterests",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:Scan",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:eu-central-1:752159294889:table/ndmstr-admin-backend-InterestTable-DBU16EFN2ETV",
+        "arn:aws:dynamodb:eu-central-1:752159294889:table/ndmstr-admin-backend-InterestTable-DBU16EFN2ETV/index/EmailIndex"
+      ]
+    },
+    {
+      "Sid": "StoreAndReadPrivateInvitationLetters",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::ndmstr-admin-backend-invitationbucket-1il6zghx6t1n/invitations/*"
+    },
+    {
+      "Sid": "SendFormAndInvitationEmail",
+      "Effect": "Allow",
+      "Action": [
+        "ses:SendEmail",
+        "ses:SendRawEmail"
+      ],
+      "Resource": "arn:aws:ses:eu-central-1:752159294889:identity/ndmstr.com",
+      "Condition": {
+        "StringEquals": {
+          "ses:FromAddress": "contact@ndmstr.com"
+        }
+      }
+    }
+  ]
+}
