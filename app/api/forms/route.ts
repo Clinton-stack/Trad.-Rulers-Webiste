@@ -33,7 +33,9 @@ export async function POST(request:Request){
   const now=Date.now();const requests=(recentRequests.get(ip)||[]).filter(timestamp=>now-timestamp<windowMs);
   if(requests.length>=maxRequests)return NextResponse.json({error:'Too many requests. Please try again later.'},{status:429});
   requests.push(now);recentRequests.set(ip,requests);
-  if(process.env.TURNSTILE_SECRET_KEY){
+  const turnstileRequired=process.env.TURNSTILE_REQUIRED==='true'||Boolean(process.env.TURNSTILE_SECRET_KEY);
+  if(turnstileRequired){
+    if(!process.env.TURNSTILE_SECRET_KEY)return NextResponse.json({error:'Security verification is not configured yet. Please try again later.'},{status:503});
     if(!payload.turnstileToken)return NextResponse.json({error:'Security verification required'},{status:403});
     const verification=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({secret:process.env.TURNSTILE_SECRET_KEY,response:payload.turnstileToken,remoteip:ip})});
     const result=await verification.json() as {success?:boolean};
@@ -49,7 +51,7 @@ export async function POST(request:Request){
   const rows=[['Form',formType],['Title',normalised.title],['Name',normalised.name],['Email',normalised.email],['Phone',normalised.phone],['Organisation / palace',normalised.organisation],['State',normalised.state],['Future summit updates',normalised.marketingConsent?'Yes':'No'],['Message',normalised.message]].map(([label,value])=>`<tr><th style="text-align:left;padding:8px 14px 8px 0">${escapeHtml(label)}</th><td style="padding:8px 0">${escapeHtml(value||'Not provided')}</td></tr>`).join('');
   const text=[`NDMSTR ${formType}`,`Title: ${normalised.title||'Not provided'}`,`Name: ${normalised.name}`,`Email: ${normalised.email}`,`Phone: ${normalised.phone||'Not provided'}`,`Organisation / palace: ${normalised.organisation||'Not provided'}`,`State: ${normalised.state||'Not provided'}`,`Future summit updates: ${normalised.marketingConsent?'Yes':'No'}`,'','Message:',normalised.message].join('\n');
   try{
-    await ses.send(new SendEmailCommand({FromEmailAddress:process.env.FORM_SENDER,Destination:{ToAddresses:recipients},ReplyToAddresses:[normalised.email],Content:{Simple:{Subject:{Data:subject,Charset:'UTF-8'},Body:{Text:{Data:text,Charset:'UTF-8'},Html:{Data:`<div style="font-family:Arial,sans-serif;color:#102d22"><h2>${escapeHtml(subject)}</h2><table>${rows}</table></div>`,Charset:'UTF-8'}}}}}));
+    await ses.send(new SendEmailCommand({FromEmailAddress:process.env.FORM_SENDER,Destination:{ToAddresses:recipients},ReplyToAddresses:[normalised.email],ConfigurationSetName:process.env.SES_CONFIGURATION_SET||undefined,Content:{Simple:{Subject:{Data:subject,Charset:'UTF-8'},Body:{Text:{Data:text,Charset:'UTF-8'},Html:{Data:`<div style="font-family:Arial,sans-serif;color:#102d22"><h2>${escapeHtml(subject)}</h2><table>${rows}</table></div>`,Charset:'UTF-8'}}}}}));
     if(normalised.marketingConsent){
       await saveInterest({kind:normalised.kind,title:normalised.title,name:normalised.name,email:normalised.email,phone:normalised.phone,organisation:normalised.organisation,state:normalised.state,message:normalised.message,marketingConsent:true,privacyVersion:normalised.privacyVersion});
     }

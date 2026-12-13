@@ -53,3 +53,4 @@ The Lambda uses the visitor's email only as `Reply-To`; it is never used as the 
 - The ACL uses AWS managed reputation/common-protection/bad-input rules and limits each IP to 300 requests per five minutes.
 - The forms also use server-side validation, a honeypot and application rate limiting.
 - Optional Cloudflare Turnstile support is included in the form. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in the frontend and `TURNSTILE_SECRET_KEY` in the server environment only after creating a Turnstile site. Never commit the secret key.
+- SES delivery monitoring uses the `ndmstr-delivery-events` configuration set. It reports bounces and complaints to the administrator notification topic, while SES's account suppression list prevents repeated delivery attempts to suppressed addresses. The live Amplify branch receives this value through `SES_CONFIGURATION_SET`.

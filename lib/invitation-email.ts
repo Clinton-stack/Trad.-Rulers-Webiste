@@ -47,5 +47,5 @@ export async function sendInvitation({to,title,name,subject,message,key}:{to:str
     `From: ${encodeHeader(sender)}`,`To: ${encodeHeader(to)}`,`Subject: ${encodeHeader(subject)}`,'MIME-Version: 1.0',key?`Content-Type: multipart/mixed; boundary="${boundary}"`:'Content-Type: multipart/alternative; boundary="alt"','',
     ...(key?[`--${boundary}`,'Content-Type: multipart/alternative; boundary="alt"','',...alternative,'',`--${boundary}`,'Content-Type: application/pdf',`Content-Disposition: attachment; filename="${filename.replace(/["\r\n]/g,'_')}"`,'Content-Transfer-Encoding: base64','',encoded,'',`--${boundary}--`]:alternative),
   ].join('\r\n');
-  await ses.send(new SendEmailCommand({FromEmailAddress:sender,Destination:{ToAddresses:[to]},Content:{Raw:{Data:Buffer.from(raw)}}}));
+  await ses.send(new SendEmailCommand({FromEmailAddress:sender,Destination:{ToAddresses:[to]},ConfigurationSetName:process.env.SES_CONFIGURATION_SET||undefined,Content:{Raw:{Data:Buffer.from(raw)}}}));
 }

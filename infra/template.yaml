@@ -10,6 +10,9 @@ Parameters:
   FormRecipient:
     Type: String
     Default: mekarans@yahoo.com,clintonemenari1@gmail.com
+  SesConfigurationSet:
+    Type: String
+    Default: ndmstr-delivery-events
   AllowedOrigin:
     Type: String
     Default: https://ndmstr.com
@@ -30,6 +33,7 @@ Globals:
       Variables:
         FORM_SENDER: !Ref FormSender
         FORM_RECIPIENT: !Ref FormRecipient
+        SES_CONFIGURATION_SET: !Ref SesConfigurationSet
         ALLOWED_ORIGIN: !Ref AllowedOrigin
         INTEREST_TABLE_NAME: !Ref InterestTable
         INTEREST_EMAIL_INDEX_NAME: EmailIndex
